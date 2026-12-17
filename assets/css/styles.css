@@ -74,12 +74,12 @@ h1,h2,h3{margin:0;font-weight:300;line-height:1.2}
 /* Héroe */
 .hero{padding-top:56px;padding-bottom:88px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-/* Móvil: la foto va entre el título y el texto de presentación */
+/* Móvil: la foto va debajo del lema, antes del título */
 @media (max-width:883px){
 .hero.split{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:24px}
 .hero>.col{display:contents}
-.hero>.media{order:1;flex:none;width:100%;margin-top:8px;margin-bottom:8px}
-.hero .lead{order:2}.hero .actions{order:3}.hero .small{order:4}
+.hero>.media{order:1;flex:none;width:100%;margin-top:0;margin-bottom:8px}
+.hero .h1{order:2}.hero .lead{order:3}.hero .actions{order:4}.hero .small{order:5}
 }
 figure{margin:0}
 figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-top:12px}
@@ -120,6 +120,13 @@ figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--linea)}
 .steps li{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--linea)}
 .steps .n{font-size:12px;letter-spacing:.2em;color:var(--gris);font-weight:600}
+/* Anuncio de las varas: después de los tres pasos y antes del enlace */
+.varas{display:flex;align-items:flex-end;gap:32px;margin-top:12px}
+.varas .photo{width:320px;flex:none}
+@media (max-width:883px){
+.varas{flex-direction:column;align-items:flex-start;gap:20px}
+.varas .photo{width:100%;max-width:520px}
+}
 .cards3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
 .cards3>li,.box{background:#fff;padding:32px;display:flex;flex-direction:column;gap:12px}
 .big-n{font-size:40px;font-weight:300;line-height:1}
