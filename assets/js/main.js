@@ -30,7 +30,7 @@
         card.hidden = !show;
         if (show) n++;
       });
-      if (count) count.textContent = n === 1 ? '1 orquídea' : n + ' orquídeas';
+      if (count) count.textContent = tono === 'todas' ? '' : n === 1 ? '1 orquídea' : n + ' orquídeas';
       if (push && window.history && history.replaceState) {
         var url = tono === 'todas' ? location.pathname : location.pathname + '?tono=' + tono;
         history.replaceState(null, '', url);

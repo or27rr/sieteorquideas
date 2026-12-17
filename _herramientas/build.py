@@ -10,7 +10,7 @@ TEL = '573005207255'
 TEL_TXT = '+57 300 520 7255'
 EMAIL = 'sieteorquideasco@gmail.com'
 IG = 'https://www.instagram.com/sieteorquideas/'
-CSSV = '1'
+CSSV = '2'
 
 def wa(msg):
     return 'https://wa.me/' + TEL + '?text=' + quote(msg, safe='')
@@ -168,11 +168,10 @@ def footer():
 '''
 
 def card(p, lazy=True, tone_attr=False):
-    badge = '<span class="badge">Última unidad</span>' if p['stock'] == 1 else ''
     t = f' data-tono="{p["tone"]}"' if tone_attr else ''
     ld_ = ' loading="lazy"' if lazy else ''
     return f'''<article class="card"{t}>
-<a class="card-media" href="{p["url"]}" aria-label="Ver {p["name"]}"><img class="photo" src="{p["img"]}.webp" srcset="{p["img"]}-485.webp 485w, {p["img"]}.webp 970w" sizes="(max-width:600px) 50vw, 300px" alt="{p["alt"]}" width="970" height="1280"{ld_} decoding="async">{badge}</a>
+<a class="card-media" href="{p["url"]}" aria-label="Ver {p["name"]}"><img class="photo" src="{p["img"]}.webp" srcset="{p["img"]}-485.webp 485w, {p["img"]}.webp 970w" sizes="(max-width:600px) 50vw, 300px" alt="{p["alt"]}" width="970" height="1280"{ld_} decoding="async"></a>
 <div class="card-body"><h3 class="card-title"><a href="{p["url"]}">{p["name"]}</a></h3><p class="card-color">{p["color"]}</p><p class="card-price">$110.000 <span>· Ref. {p["sku"]}</span></p></div>
 <a class="btn" href="{p["wa"]}" target="_blank" rel="noopener" data-wa="tarjeta" data-producto="{p["name"]}" data-ref="{p["sku"]}" aria-label="Elegir {p["name"]} por WhatsApp">{ICON_WA}Elegir esta orquídea</a>
 </article>'''
@@ -244,7 +243,7 @@ def page_home():
 </ul></section>
 <section class="wrap section" aria-labelledby="coleccion">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:40px">
-<div class="stack-s"><p class="eyebrow">La colección</p><h2 id="coleccion" class="h2">Diez orquídeas Phalaenopsis, una pieza cada una</h2></div>
+<div class="stack-s"><p class="eyebrow">La colección</p><h2 id="coleccion" class="h2">Orquídea Phalaenopsis: una obra de arte natural</h2></div>
 <a class="link" href="/orquideas/">Ver toda la colección</a></div>
 <div class="products">{cards}</div>
 </section>
@@ -293,19 +292,19 @@ def page_home():
 # ---------------------------------------------------------------- COLECCIÓN
 def page_coleccion():
     t = 'Comprar orquídeas Phalaenopsis en Bogotá | Siete Orquídeas'
-    d = '10 orquídeas Phalaenopsis blancas, rosas, magentas y amarillas de 55 a 90 cm. $110.000 cada una. Entrega a domicilio en Bogotá en 1 día hábil.'
+    d = 'Orquídeas Phalaenopsis blancas, rosas, magentas y amarillas de 55 a 90 cm. $110.000 cada una. Entrega a domicilio en Bogotá en 1 día hábil.'
     cr = [('Inicio','/'),('Orquídeas','/orquideas/')]
     itemlist = {'@context':'https://schema.org','@type':'ItemList','name':'Orquídeas Phalaenopsis de Siete Orquídeas','numberOfItems':len(P),
         'itemListElement':[{'@type':'ListItem','position':i+1,'url':D+p['url'],'name':'Orquídea Phalaenopsis '+p['name']} for i,p in enumerate(P)]}
     tones = [('todas','Todas',len(P)),('blanca','Blancas',0),('rosa','Rosas y lilas',0),('magenta','Magentas',0),('amarilla','Amarillas',0)]
     tones = [(k,l,len(P) if k=='todas' else sum(1 for p in P if p['tone']==k)) for k,l,_ in tones]
-    chips = ''.join(f'<button type="button" class="chip" data-tono-btn="{k}" aria-pressed="{"true" if k=="todas" else "false"}">{l} ({n})</button>' for k,l,n in tones)
+    chips = ''.join(f'<button type="button" class="chip" data-tono-btn="{k}" aria-pressed="{"true" if k=="todas" else "false"}">{l if k=="todas" else f"{l} ({n})"}</button>' for k,l,n in tones)
     cards = ''.join(card(p, lazy=(i>3), tone_attr=True) for i,p in enumerate(P))
     body = f'''<div class="wrap stack" style="gap:40px;padding-top:32px;padding-bottom:104px">
 {crumbs_html(cr)}
 <header class="stack" style="max-width:820px"><h1 class="h1" style="font-size:clamp(34px,4vw,52px)">Orquídeas Phalaenopsis</h1>
-<p class="lead" style="max-width:none">Diez orquídeas Phalaenopsis seleccionadas una a una, de 55 a 90 cm de altura. Cada una cuesta $110.000 en maceta transparente de cultivo y puede ir en bombona de vidrio por $30.000 adicionales. Entregamos en Bogotá en un día hábil.</p></header>
-<div class="toolbar"><div class="chips" role="group" aria-label="Filtrar por color">{chips}</div><p id="conteo" role="status" class="small" style="font-size:13px">{len(P)} orquídeas</p></div>
+<p class="lead" style="max-width:none">Orquídeas Phalaenopsis seleccionadas una a una, de 55 a 90 cm de altura. Cada una cuesta $110.000 en maceta transparente de cultivo y puede ir en bombona de vidrio por $30.000 adicionales. Entregamos en Bogotá en un día hábil.</p></header>
+<div class="toolbar"><div class="chips" role="group" aria-label="Filtrar por color">{chips}</div><p id="conteo" role="status" class="small" style="font-size:13px"></p></div>
 <div class="products" style="gap:56px 24px">{cards}</div>
 <section class="alt" aria-labelledby="precio" style="padding:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px">
 <h2 id="precio" class="h3">Precio y presentación</h2>
@@ -349,8 +348,7 @@ def page_producto(p):
              f'<link rel="preload" as="image" href="{p["img"]}.webp" fetchpriority="high">\n')
     w_sin = wa(f'Hola, Siete Orquídeas. Me interesa {n} (Ref. {p["sku"]}), sin bombona. ¿Está disponible para entrega en Bogotá?')
     w_con = wa(f'Hola, Siete Orquídeas. Me interesa {n} (Ref. {p["sku"]}), con bombona de vidrio. ¿Está disponible para entrega en Bogotá?')
-    stock = ('<p class="stock">● Última unidad disponible</p>' if p['stock'] == 1
-             else '<p class="stock">Disponibilidad confirmada por WhatsApp</p>')
+    stock = '<p class="stock">Disponibilidad confirmada por WhatsApp</p>'
     others = [x for x in P if x['slug'] != p['slug']]
     rel = ([x for x in others if x['tone'] == p['tone']] + [x for x in others if x['tone'] != p['tone']])[:4]
     rel_html = ''.join(card(x) for x in rel)
