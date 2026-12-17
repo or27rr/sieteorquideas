@@ -10,7 +10,7 @@ TEL = '573005207255'
 TEL_TXT = '+57 300 520 7255'
 EMAIL = 'sieteorquideasco@gmail.com'
 IG = 'https://www.instagram.com/sieteorquideas/'
-CSSV = '4'
+CSSV = '5'
 
 def wa(msg):
     return 'https://wa.me/' + TEL + '?text=' + quote(msg, safe='')
@@ -248,10 +248,10 @@ def page_home():
 <div class="products">{cards}</div>
 </section>
 <section class="dark" aria-label="Cómo nace Siete Orquídeas"><blockquote class="quote"><p>“Ante la infinita gracia de contemplar una orquídea, no hay más remedio que compartir la dicha.”</p><footer>Así nace Siete Orquídeas</footer></blockquote></section>
-<section class="wrap section split" aria-labelledby="proceso">
+<section class="wrap section split dif" aria-labelledby="proceso">
 <div class="media"><img class="photo" src="/assets/img/orquideas-phalaenopsis-bombona-de-vidrio.webp" srcset="/assets/img/orquideas-phalaenopsis-bombona-de-vidrio-720.webp 720w, /assets/img/orquideas-phalaenopsis-bombona-de-vidrio.webp 1200w" sizes="(max-width:883px) 100vw, 520px" alt="Dos orquídeas Phalaenopsis durazno en bombona de vidrio, con la bolsa de Siete Orquídeas y una flor de Cymbidium sobre mármol" width="1200" height="1600" loading="lazy" decoding="async"></div>
 <div class="col stack">
-<p class="eyebrow">Nuestro diferencial</p>
+<p class="eyebrow">Nuestro diferencial<span class="solo-movil">:</span></p>
 <h2 id="proceso" class="h2">Cada orquídea es una joya única de la naturaleza</h2>
 <p class="p">Cuidamos el proceso completo: empieza con una exigente selección botánica, pasa por su presentación y termina en el espacio donde va a habitar.</p>
 <ol class="steps">
@@ -259,6 +259,7 @@ def page_home():
 <li><span class="n">02</span><div><p class="h3" style="margin:0 0 4px">Presentación</p><p class="p" style="font-size:14px">En maceta transparente de cultivo, con bombona de vidrio opcional (+$30.000).</p></div></li>
 <li><span class="n">03</span><div><p class="h3" style="margin:0 0 4px">Su nuevo espacio</p><p class="p" style="font-size:14px">La llevamos a tu casa u oficina en Bogotá, en un día hábil.</p></div></li>
 </ol>
+<a class="banner solo-movil" href="/orquideas/">Escoge tu orquídea</a>
 <div class="varas"><img class="photo" src="/assets/img/varas-de-cymbidium-proximamente.webp" srcset="/assets/img/varas-de-cymbidium-proximamente-720.webp 720w, /assets/img/varas-de-cymbidium-proximamente.webp 1200w" sizes="(max-width:883px) 100vw, 320px" alt="Varas de Cymbidium, próximamente: flor verde con labelo blanco moteado en púrpura, Siete Orquídeas" width="1200" height="1600" loading="lazy" decoding="async">
 <a class="link" href="/nosotros/">Conocer Siete Orquídeas</a></div>
 </div>

@@ -120,6 +120,21 @@ figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--linea)}
 .steps li{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--linea)}
 .steps .n{font-size:12px;letter-spacing:.2em;color:var(--gris);font-weight:600}
+/* Móvil: el letrero "Nuestro diferencial" va encima de la foto */
+@media (max-width:883px){
+.dif.split{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:20px}
+.dif>.col{display:contents}
+.dif>.col>*{order:2}
+.dif>.col>.eyebrow{order:0}
+.dif>.media{order:1;flex:none;width:100%;margin-bottom:12px}
+}
+/* Banner hacia la colección */
+.banner{display:block;text-align:center;margin-top:12px;padding:32px;background:#000;color:#fff;text-decoration:none;font-size:24px;font-weight:300;line-height:1.25}
+.banner:hover{background:#232323}
+.banner:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+@media (max-width:600px){.banner{padding:28px 24px;font-size:22px}}
+/* Elementos que solo se ven en móvil */
+@media (min-width:884px){.solo-movil{display:none}}
 /* Anuncio de las varas: después de los tres pasos y antes del enlace */
 .varas{display:flex;align-items:flex-end;gap:32px;margin-top:12px}
 .varas .photo{width:320px;flex:none}
