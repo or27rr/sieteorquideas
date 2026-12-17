@@ -222,7 +222,7 @@ def acc(items, open_first=False, heading='h3'):
 def page_home():
     t = 'Orquídeas Phalaenopsis en Bogotá | Siete Orquídeas'
     d = 'Orquídeas Phalaenopsis seleccionadas una a una. Desde $110.000, bombona de vidrio opcional y entrega en Bogotá en 1 día hábil. Pide por WhatsApp.'
-    pre = '<link rel="preload" as="image" href="/assets/img/orquidea-phalaenopsis-peregrina.webp" fetchpriority="high">\n'
+    pre = '<link rel="preload" as="image" href="/assets/img/orquidea-phalaenopsis-en-sala-con-gato.webp" imagesrcset="/assets/img/orquidea-phalaenopsis-en-sala-con-gato-720.webp 720w, /assets/img/orquidea-phalaenopsis-en-sala-con-gato.webp 1200w" imagesizes="(max-width:900px) 100vw, 520px" fetchpriority="high">\n'
     cards = ''.join(card(p) for p in P)
     faqs = acc([FAQ[1][2][0], FAQ[2][2][0], FAQ[2][2][1], FAQ[0][2][0]], open_first=True)
     body = f'''<section class="wrap split hero" aria-labelledby="titulo">
@@ -233,7 +233,7 @@ def page_home():
 <div class="actions"><a class="btn" href="/orquideas/">Ver la colección</a><a class="link" href="{WA_GENERAL}" target="_blank" rel="noopener" data-wa="inicio-hero">Asesoría por WhatsApp</a></div>
 <p class="small">Desde $110.000 · Bombona de vidrio opcional · Envío $10.000</p>
 </div>
-<figure class="media" style="background:none"><a href="/orquideas/peregrina/" style="display:block;background:#F4F4F4"><img class="photo" src="/assets/img/orquidea-phalaenopsis-peregrina.webp" alt="Orquídea Phalaenopsis Peregrina en tonos durazno, rosa y fucsia, en bombona de vidrio junto a bolsas de Siete Orquídeas" width="970" height="1280" fetchpriority="high"></a><figcaption>Destacada · Peregrina · Ref. G-28</figcaption></figure>
+<figure class="media" style="background:none"><a href="/orquideas/" aria-label="Ver la colección de orquídeas" style="display:block;background:#F4F4F4"><img class="photo" src="/assets/img/orquidea-phalaenopsis-en-sala-con-gato.webp" srcset="/assets/img/orquidea-phalaenopsis-en-sala-con-gato-720.webp 720w, /assets/img/orquidea-phalaenopsis-en-sala-con-gato.webp 1200w" sizes="(max-width:900px) 100vw, 520px" alt="Orquídea Phalaenopsis de flores durazno con centro magenta en bombona de vidrio, sobre la mesa de una sala, junto a un gato de pelo largo" width="1200" height="1600" fetchpriority="high"></a></figure>
 </section>
 <section class="alt" aria-label="Por qué comprar en Siete Orquídeas"><ul class="trust">
 <li>{I_CLOCK}<div><strong>Entrega en 1 día hábil</strong><span>Una vez confirmado tu pedido.</span></div></li>
