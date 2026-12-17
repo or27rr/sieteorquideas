@@ -74,6 +74,13 @@ h1,h2,h3{margin:0;font-weight:300;line-height:1.2}
 /* Héroe */
 .hero{padding-top:56px;padding-bottom:88px}
 .hero .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+/* Móvil: la foto va entre el título y el texto de presentación */
+@media (max-width:883px){
+.hero.split{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:24px}
+.hero>.col{display:contents}
+.hero>.media{order:1;flex:none;width:100%;margin-top:8px;margin-bottom:8px}
+.hero .lead{order:2}.hero .actions{order:3}.hero .small{order:4}
+}
 figure{margin:0}
 figcaption{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-top:12px}
 

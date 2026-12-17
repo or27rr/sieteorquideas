@@ -10,7 +10,7 @@ TEL = '573005207255'
 TEL_TXT = '+57 300 520 7255'
 EMAIL = 'sieteorquideasco@gmail.com'
 IG = 'https://www.instagram.com/sieteorquideas/'
-CSSV = '2'
+CSSV = '3'
 
 def wa(msg):
     return 'https://wa.me/' + TEL + '?text=' + quote(msg, safe='')
